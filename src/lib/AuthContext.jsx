@@ -13,7 +13,7 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     try {
-      const response = await axios.post(baseUrlAuth + "login", {
+      const response = await axios.post(baseUrlAuth + "/login", {
         email,
         password,
       });
