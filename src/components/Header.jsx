@@ -10,12 +10,6 @@ const Header = () => {
                 {/* Tuşlar sağa hizalanacak */}
                 <div className="flex space-x-4">
                     <Link
-                        to="/Login"
-                        className="px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-700 transition"
-                    >
-                        Giriş Yap
-                    </Link>
-                    <Link
                         to="/"
                         className="px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-700 transition"
                     >

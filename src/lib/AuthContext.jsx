@@ -14,10 +14,18 @@ export const AuthProvider = ({ children }) => {
   const login = async (email, password) => {
     try {
       console.log(email + " " + password + " " + baseUrlAuth); ;
-      const response = await axios.post(baseUrlAuth + "login", {
+      const response = await axios.post("https://backport-zaywrecks-projects.vercel.app/api/auth/login", {
         email,
         password,
+      }).then((response) => {
+        console.log("Response:", response);
+        return response;
+      }
+      ).catch((error) => {
+        console.error("Error:", error);
+        throw error;
       });
+      console.log("Response:", response);
 
       if (response.status === 200) {
         setIsAuthenticated(true);

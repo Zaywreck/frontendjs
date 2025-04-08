@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import axios from "axios";
-import { baseUrlAdmin} from "../lib/constants";
+import { baseUrlAdmin } from "../lib/constants";
 
 const EducationComponent = ({ education, fetchEducation, deleteEducation }) => {
   const [newEducation, setNewEducation] = useState({
@@ -12,7 +12,12 @@ const EducationComponent = ({ education, fetchEducation, deleteEducation }) => {
     description: "",
   });
   const [error, setError] = useState("");
+  const [editingEducation, setEditingEducation] = useState(null);
   const baseUrl = baseUrlAdmin;
+
+  useEffect(() => {
+    fetchEducation(); // Fetch education data when component mounts or updates
+  }, [fetchEducation]);
 
   // Add new education
   const addEducation = async () => {
@@ -30,12 +35,49 @@ const EducationComponent = ({ education, fetchEducation, deleteEducation }) => {
       setError(""); // Reset error
     } catch (err) {
       setError("Eğitim eklerken bir hata oluştu.");
+      console.log(err);
     }
+  };
+
+  // Update education
+  const updateEducation = async () => {
+    try {
+      await axios.put(baseUrl + `education/${editingEducation.id}`, newEducation);
+      fetchEducation(); // Refresh list after update
+      setEditingEducation(null); // Reset editing state
+      setNewEducation({
+        school: "",
+        degree: "",
+        field: "",
+        start_date: "",
+        end_date: "",
+        description: "",
+      });
+      setError(""); // Reset error
+    } catch (err) {
+      setError("Eğitim güncellerken bir hata oluştu.");
+      console.log(err);
+    }
+  };
+
+  // Handle edit button click
+  const handleEdit = (edu) => {
+    setEditingEducation(edu); // Set the education to edit
+    setNewEducation({
+      school: edu.school,
+      degree: edu.degree,
+      field: edu.field,
+      start_date: edu.start_date,
+      end_date: edu.end_date,
+      description: edu.description,
+    }); // Pre-fill the form with selected education data
   };
 
   return (
     <div className="max-w-4xl mx-auto p-6 bg-white shadow-lg rounded-lg">
-      <h2 className="text-2xl font-semibold text-gray-800 mb-4">Yeni Eğitim Ekle</h2>
+      <h2 className="text-2xl font-semibold text-gray-800 mb-4">
+        {editingEducation ? "Eğitimi Güncelle" : "Yeni Eğitim Ekle"}
+      </h2>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <input
           type="text"
@@ -82,10 +124,10 @@ const EducationComponent = ({ education, fetchEducation, deleteEducation }) => {
         className="border p-3 rounded-lg w-full focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
       />
       <button
-        onClick={addEducation}
+        onClick={editingEducation ? updateEducation : addEducation}
         className="w-full mt-4 bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition"
       >
-        Eğitimi Ekle
+        {editingEducation ? "Eğitimi Güncelle" : "Eğitimi Ekle"}
       </button>
 
       <h2 className="text-2xl font-semibold text-gray-800 mt-8">Eğitimler</h2>
@@ -100,12 +142,20 @@ const EducationComponent = ({ education, fetchEducation, deleteEducation }) => {
             <div className="text-sm text-gray-600">{edu.field}</div>
             <div className="text-sm text-gray-500 mt-2">{edu.start_date} - {edu.end_date}</div>
             <p className="text-sm text-gray-700 mt-2">{edu.description}</p>
-            <button
-              onClick={() => deleteEducation(edu.id)}
-              className="mt-4 bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 transition"
-            >
-              Sil
-            </button>
+            <div className="flex space-x-4 mt-4">
+              <button
+                onClick={() => handleEdit(edu)}
+                className="bg-yellow-600 text-white px-6 py-3 rounded-lg hover:bg-yellow-700 transition"
+              >
+                Düzenle
+              </button>
+              <button
+                onClick={() => deleteEducation(edu.id)}
+                className="bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 transition"
+              >
+                Sil
+              </button>
+            </div>
           </li>
         ))}
       </ul>
