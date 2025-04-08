@@ -1,24 +1,23 @@
+// Login.jsx
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext"; // veya dosya yoluna göre ayarla
 
 const Login = () => {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const { email, setEmail, password, setPassword, login } = useAuth();
   const navigate = useNavigate();
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    setError(""); // Clear previous errors
+    setError("");
 
-    // Hardcoded credentials
-    const hardcodedEmail = "mgulle35@gmail.com";
-    const hardcodedPassword = "zaywreck6378";
+    const result = await login(email, password);
 
-    if (email === hardcodedEmail && password === hardcodedPassword) {
-      navigate("/admin"); // Successful login, redirect to admin panel
+    if (result.success) {
+      navigate("/admin"); // Giriş başarılıysa admin paneline yönlendir
     } else {
-      setError("Geçersiz e-posta veya şifre.");
+      setError(result.message);
     }
   };
 
