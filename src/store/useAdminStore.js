@@ -8,8 +8,36 @@ const useAdminStore = create((set) => ({
   experiences: [],
   education: [],
   projects: [],
+  blogs: [],
   loading: false, // loading durumu
 
+  // Fetch Blogs
+  fetchBlogs: async () => {
+    set({ loading: true }); // loading true
+    try {
+      const response = await axios.get(baseUrl + "blogs");
+      set({ blogs: response.data });
+    } catch (error) {
+      console.error("Error fetching blogs:", error);
+    } finally {
+      set({ loading: false }); // loading false
+    }
+  },
+  // Delete Blog
+  deleteBlog: async (id) => {
+    set({ loading: true }); // loading true
+    try {
+      await axios.delete(baseUrl + `blogs/${id}`);
+      set((state) => ({
+        blogs: state.blogs.filter((blog) => blog.id !== id), // Silinen veriyi state'den çıkar
+      }));
+    } catch (error) {
+      console.error("Error deleting blog:", error);
+    } finally {
+      set({ loading: false }); // loading false
+    }
+  },
+  
   // Fetch Experiences
   fetchExperiences: async () => {
     set({ loading: true }); // loading true

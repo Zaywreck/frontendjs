@@ -3,15 +3,17 @@ import useAdminStore from "../store/useAdminStore";
 import ExperienceComponent from "../components/ExperienceComponent.jsx";
 import EducationComponent from "../components/EducationComponent.jsx";
 import ProjectComponent from "../components/ProjectComponent.jsx";
+import BlogComponent from "../components/BlogComponent.jsx";
 
 const AdminPanel = () => {
-  const { experiences, fetchExperiences, education, fetchEducation, projects, fetchProjects, deleteExperience, deleteEducation, deleteProject } = useAdminStore();
+  const { experiences, fetchExperiences, education,blogs, fetchEducation, projects, fetchProjects, deleteExperience, deleteEducation, deleteProject,fetchBlogs,deleteBlog } = useAdminStore();
   const [tab, setTab] = useState("experience");
 
   useEffect(() => {
     fetchExperiences();
     fetchEducation();
     fetchProjects();
+    fetchBlogs();
   }, []);
 
   return (
@@ -24,12 +26,14 @@ const AdminPanel = () => {
           <button onClick={() => setTab("experience")} className={`px-4 py-2 rounded ${tab === "experience" ? "bg-blue-600 text-white" : "bg-gray-300 text-black"}`}>Deneyimler</button>
           <button onClick={() => setTab("education")} className={`px-4 py-2 rounded ${tab === "education" ? "bg-green-600 text-white" : "bg-gray-300 text-black"}`}>Eğitim</button>
           <button onClick={() => setTab("projects")} className={`px-4 py-2 rounded ${tab === "projects" ? "bg-purple-600 text-white" : "bg-gray-300 text-black"}`}>Projeler</button>
+          <button onClick={() => setTab("blogs")} className={`px-4 py-2 rounded ${tab === "blogs" ? "bg-red-600 text-white" : "bg-gray-300 text-black"}`}>Bloglar</button>
         </div>
 
         {/* Render the appropriate tab content */}
         {tab === "experience" && <ExperienceComponent experiences={experiences} fetchExperiences={fetchExperiences} deleteExperience={deleteExperience} />}
         {tab === "education" && <EducationComponent education={education} fetchEducation={fetchEducation} deleteEducation={deleteEducation} />}
         {tab === "projects" && <ProjectComponent projects={projects} fetchProjects={fetchProjects} deleteProject={deleteProject} />}
+        {tab === "blogs" && <BlogComponent blogs={blogs} fetchBlogs={fetchBlogs} deleteBlog={deleteBlog} />}
       </div>
     </div>
   );
