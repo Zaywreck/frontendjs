@@ -5,6 +5,7 @@ import PortfolioPage from "./pages/PortfolioPage";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import { AuthProvider } from "./lib/AuthContext.jsx";
+import { Analytics } from "@vercel/analytics/react";
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
         </Routes>
         <Footer />
       </Router>
+      <Analytics />
     </AuthProvider>
   );
 }
