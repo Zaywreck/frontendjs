@@ -13,6 +13,7 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     try {
+      console.log(email + " " + password + " " + baseUrlAuth); ;
       const response = await axios.post(baseUrlAuth + "/login", {
         email,
         password,
@@ -23,6 +24,7 @@ export const AuthProvider = ({ children }) => {
         return { success: true };
       }
     } catch (error) {
+      console.error("Login error:", error);
       return {
         success: false,
         message:
