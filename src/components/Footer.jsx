@@ -14,7 +14,7 @@ const Footer = () => {
           <a href="https://www.instagram.com/mert.gl58" target="_blank" rel="noopener noreferrer">
             <Instagram className="w-6 h-6 hover:text-gray-400 transition" />
           </a>
-          <a href="/Login" className="flex items-center space-x-2 hover:text-gray-400 transition">
+          <a href="/login" className="flex items-center space-x-2 hover:text-gray-400 transition">
             Giriş Yap
           </a>
         </div>
