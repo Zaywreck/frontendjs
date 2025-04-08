@@ -1,7 +1,7 @@
 // Login.jsx
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext"; // veya dosya yoluna göre ayarla
+import { useAuth } from "../lib/AuthContext";
 
 const Login = () => {
   const [error, setError] = useState("");

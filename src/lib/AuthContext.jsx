@@ -2,7 +2,7 @@
 
 import { createContext, useState, useContext } from "react";
 import axios from "axios";
-import { baseUrlAuth } from "../constants";
+import { baseUrlAuth } from "../lib/constants";
 
 const AuthContext = createContext();
 
