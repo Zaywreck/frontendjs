@@ -6,8 +6,8 @@ const ProjectComponent = ({ projects, fetchProjects, deleteProject }) => {
   const [newProject, setNewProject] = useState({
     title: "",
     description: "",
-    image_url: "",
-    project_url: "",
+    imageUrl: "",
+    projectUrl: "",
   });
   const [error, setError] = useState("");
   const [editingProject, setEditingProject] = useState(null);
@@ -25,8 +25,8 @@ const ProjectComponent = ({ projects, fetchProjects, deleteProject }) => {
       setNewProject({
         title: "",
         description: "",
-        image_url: "",
-        project_url: "",
+        imageUrl: "",
+        projectUrl: "",
       });
       setError(""); // Reset error
     } catch (err) {
@@ -39,13 +39,15 @@ const ProjectComponent = ({ projects, fetchProjects, deleteProject }) => {
   const updateProject = async () => {
     try {
       await axios.put(baseUrl + `projects/${editingProject.id}`, newProject);
+      console.log("Proje güncellendi:", newProject);
+      console.log("Proje:", editingProject);
       fetchProjects(); // Refresh list after update
       setEditingProject(null); // Reset editing state
       setNewProject({
         title: "",
         description: "",
-        image_url: "",
-        project_url: "",
+        imageUrl: "",
+        projectUrl: "",
       });
       setError(""); // Reset error
     } catch (err) {
@@ -60,8 +62,8 @@ const ProjectComponent = ({ projects, fetchProjects, deleteProject }) => {
     setNewProject({
       title: project.title,
       description: project.description,
-      image_url: project.image_url,
-      project_url: project.project_url,
+      imageUrl: project.imageUrl,
+      projectUrl: project.projectUrl,
     }); // Pre-fill the form with selected project data
   };
   return (
@@ -89,15 +91,15 @@ const ProjectComponent = ({ projects, fetchProjects, deleteProject }) => {
         <input
           type="text"
           placeholder="Resim URL"
-          value={newProject.image_url}
-          onChange={(e) => setNewProject({ ...newProject, image_url: e.target.value })}
+          value={newProject.imageUrl}
+          onChange={(e) => setNewProject({ ...newProject, imageUrl: e.target.value })}
           className="border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
         />
         <input
           type="text"
           placeholder="Proje URL"
-          value={newProject.project_url}
-          onChange={(e) => setNewProject({ ...newProject, project_url: e.target.value })}
+          value={newProject.projectUrl}
+          onChange={(e) => setNewProject({ ...newProject, projectUrl: e.target.value })}
           className="border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
         />
       </div>
@@ -119,7 +121,7 @@ const ProjectComponent = ({ projects, fetchProjects, deleteProject }) => {
             <p className="text-lg text-gray-700 mt-2">{project.description}</p>
             <div className="flex items-center mt-4 space-x-4">
               <a
-                href={project.project_url}
+                href={project.projectUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-blue-600 hover:text-blue-800 transition"
