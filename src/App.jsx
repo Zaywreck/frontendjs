@@ -6,7 +6,7 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import { AuthProvider } from "./lib/AuthContext.jsx";
 import { Analytics } from "@vercel/analytics/react";
-import BlogPage from "./pages/BlogPage.jsx";
+import UnderDevelopment from "./pages/UnderDevelopment.jsx";
 
 function App() {
   return (
@@ -17,7 +17,7 @@ function App() {
           <Route path="/" element={<PortfolioPage />} />
           <Route path="/login" element={<Login />} />
           <Route path="/admin" element={<AdminPanel />} />
-          <Route path="/blog" element={<BlogPage />} />
+          <Route path="/blog" element={<UnderDevelopment />} />
         </Routes>
         <Footer />
       </Router>
