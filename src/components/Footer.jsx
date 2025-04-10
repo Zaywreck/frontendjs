@@ -35,7 +35,7 @@ const Footer = () => {
             <Mail className="w-5 h-5" />
             <span>mgulle35@gmail.com</span>
           </a>
-          <a href="public/pdf/version_1.pdf" target="_blank" rel="noopener noreferrer" className="flex items-center space-x-2 hover:text-gray-400 transition">
+          <a href="pdf/version_1.pdf" target="_blank" rel="noopener noreferrer" className="flex items-center space-x-2 hover:text-gray-400 transition">
             CV 
             <span className="text-xs">(PDF)</span>
           </a>
