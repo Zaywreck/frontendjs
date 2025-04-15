@@ -47,8 +47,8 @@ const BlogComponent = ({ blogs, fetchBlogs, deleteBlog }) => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto p-6 bg-white shadow-lg rounded-lg">
-      <h2 className="text-2xl font-semibold text-gray-800 mb-4">
+    <div className="w-full">
+      <h2 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-500 mb-6">
         {editingBlog ? "Blog Güncelle" : "Yeni Blog Ekle"}
       </h2>
       <input
@@ -56,59 +56,88 @@ const BlogComponent = ({ blogs, fetchBlogs, deleteBlog }) => {
         placeholder="Başlık"
         value={newBlog.title}
         onChange={(e) => setNewBlog({ ...newBlog, title: e.target.value })}
-        className="border p-3 rounded-lg w-full mb-4"
+        className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-white mb-4"
       />
       <textarea
         placeholder="İçerik"
         value={newBlog.content}
         onChange={(e) => setNewBlog({ ...newBlog, content: e.target.value })}
-        className="border p-3 rounded-lg w-full mb-4"
-      />
+        className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-white mb-4"
+        rows="6"
+      ></textarea>
       <input
         type="date"
         value={newBlog.date}
         onChange={(e) => setNewBlog({ ...newBlog, date: e.target.value })}
-        className="border p-3 rounded-lg w-full mb-4"
+        className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-white mb-4"
       />
       <input
         type="text"
         placeholder="Yazar"
         value={newBlog.author}
         onChange={(e) => setNewBlog({ ...newBlog, author: e.target.value })}
-        className="border p-3 rounded-lg w-full mb-4"
+        className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-white mb-4"
       />
-      <button
-        onClick={editingBlog ? updateBlog : addBlog}
-        className="w-full bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700"
-      >
-        {editingBlog ? "Blog Güncelle" : "Blog Ekle"}
-      </button>
+      <div className="flex justify-end mb-8">
+        {editingBlog ? (
+          <div className="space-x-3">
+            <button
+              onClick={() => {
+                setEditingBlog(null);
+                setNewBlog({ title: "", content: "", date: "", author: "" });
+              }}
+              className="px-5 py-2 bg-gray-700 text-white rounded-full font-medium hover:bg-gray-600 transition-all duration-300"
+            >
+              İptal
+            </button>
+            <button
+              onClick={updateBlog}
+              className="px-5 py-2 bg-indigo-600 text-white rounded-full font-medium hover:bg-indigo-700 shadow-lg shadow-indigo-500/20 transition-all duration-300"
+            >
+              Güncelle
+            </button>
+          </div>
+        ) : (
+          <button
+            onClick={addBlog}
+            className="px-5 py-2 bg-indigo-600 text-white rounded-full font-medium hover:bg-indigo-700 shadow-lg shadow-indigo-500/20 transition-all duration-300"
+          >
+            Ekle
+          </button>
+        )}
+      </div>
 
-      <h2 className="text-2xl font-semibold text-gray-800 mt-8">Bloglar</h2>
-      <ul className="mt-4 space-y-4">
-        {blogs.map((blog) => (
-          <li key={blog.id} className="bg-gray-100 p-6 rounded-lg shadow-md">
-            <h3 className="text-xl font-semibold">{blog.title}</h3>
-            <p>{blog.content}</p>
-            <p className="text-sm text-gray-600">{blog.date} - {blog.author}</p>
-            <div className="flex space-x-4 mt-4">
-              <button
-                onClick={() => handleEdit(blog)}
-                className="bg-yellow-600 text-white px-4 py-2 rounded-lg hover:bg-yellow-700"
-              >
-                Düzenle
-              </button>
-              <button
-                onClick={() => deleteBlog(blog.id)}
-                className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700"
-              >
-                Sil
-              </button>
+      <div className="mt-10">
+        <h3 className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-500 mb-6">Mevcut Bloglar</h3>
+        <div className="space-y-4">
+          {blogs.map((blog) => (
+            <div key={blog.id} className="bg-gray-800/70 p-5 rounded-xl shadow-lg border border-indigo-500/10 hover:border-indigo-500/30 transition-all duration-300">
+              <div className="flex justify-between items-start">
+                <div>
+                  <h4 className="text-lg font-bold text-indigo-400">{blog.title}</h4>
+                  <p className="text-gray-300 mt-2">{blog.content}</p>
+                  <p className="text-sm text-gray-400 mt-2">{blog.date} - {blog.author}</p>
+                </div>
+                <div className="space-x-2">
+                  <button
+                    onClick={() => handleEdit(blog)}
+                    className="bg-indigo-600 text-white px-3 py-1 rounded-md hover:bg-indigo-700 transition-all duration-300"
+                  >
+                    Düzenle
+                  </button>
+                  <button
+                    onClick={() => deleteBlog(blog.id)}
+                    className="bg-red-600 text-white px-3 py-1 rounded-md hover:bg-red-700 transition-all duration-300"
+                  >
+                    Sil
+                  </button>
+                </div>
+              </div>
             </div>
-          </li>
-        ))}
-      </ul>
-      {error && <div className="text-red-600 mt-4">{error}</div>}
+          ))}
+        </div>
+      </div>
+      {error && <div className="text-red-400 p-3 bg-red-900/30 rounded-lg mb-4">{error}</div>}
     </div>
   );
 };

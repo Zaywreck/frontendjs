@@ -1,22 +1,23 @@
 import { useState, useEffect } from "react";
 import useAdminStore from "../store/useAdminStore";
+import AnnouncementsSlider from "../components/AnnouncementsSlider";
 
 const Home = () => {
   const [tab, setTab] = useState("projects");
-  const { projects, education, experiences, fetchProjects, fetchEducation, fetchExperiences } = useAdminStore();
+  const { projects, education, experiences, blogs, fetchProjects, fetchEducation, fetchExperiences, fetchBlogs } = useAdminStore();
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchData = async () => {
-      await Promise.all([fetchProjects(), fetchEducation(), fetchExperiences()]);
+      await Promise.all([fetchProjects(), fetchEducation(), fetchExperiences(), fetchBlogs()]);
       setLoading(false);
     };
     fetchData();
-  }, [fetchProjects, fetchEducation, fetchExperiences]);
+  }, [fetchProjects, fetchEducation, fetchExperiences, fetchBlogs]);
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-900 to-indigo-900">
+      <div className="min-h-screen min-w-screen items-center justify-center bg-gradient-to-br from-gray-900 to-indigo-900">
         <p className="text-xl text-white animate-pulse">Yükleniyor...</p>
       </div>
     );
@@ -25,12 +26,13 @@ const Home = () => {
   const safeProjects = projects || [];
   const safeEducation = education || [];
   const safeExperience = experiences || [];
+  const safeBlogs = blogs || [];
 
   return (
     <div className="flex flex-col min-h-screen bg-gradient-to-br from-gray-900 via-indigo-950 to-black text-white">
       <div className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-6">
         {/* Header Section */}
-        <div className="text-center mb-12 pt-8">
+        <div className="text-center mb-8 pt-8">
           <div className="relative inline-block">
             <img
               src="/ass.jpg"
@@ -45,6 +47,16 @@ const Home = () => {
           <p className="text-base sm:text-lg text-gray-300 max-w-3xl mx-auto mt-3 leading-relaxed">
             Yazılım Mühendisliği son sınıf öğrencisiyim ve yapay zeka ile sağlık alanında projeler geliştirmekten büyük keyif alıyorum. Teknofest’te finale kalan projelerimle dikkat çektim. Full-stack geliştirme yapıyorum ama backend ve AI’da uzmanım. Ayrıca "Yazılım ve İnovasyon Topluluğu"nun başkanıyım.
           </p>
+        </div>
+        
+        {/* Announcements Slider - in its own container with fixed width */}
+        <div className="mb-8 bg-gray-800/30 rounded-xl p-4 shadow-lg border border-indigo-500/10 w-full">
+          <AnnouncementsSlider 
+            blogs={safeBlogs} 
+            experiences={safeExperience} 
+            education={safeEducation} 
+            projects={safeProjects} 
+          />
         </div>
 
         {/* Tabs */}
@@ -64,8 +76,8 @@ const Home = () => {
           ))}
         </div>
 
-        {/* Content */}
-        <div className="grid gap-6">
+        {/* Content - independent from announcements */}
+        <div className="grid gap-6 w-full">
           {tab === "projects" && (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
               {safeProjects.map((project) => (

@@ -67,85 +67,115 @@ const ProjectComponent = ({ projects, fetchProjects, deleteProject }) => {
     }); // Pre-fill the form with selected project data
   };
   return (
-    <div className="max-w-4xl mx-auto p-6 bg-white shadow-lg rounded-lg">
-      <h2 className="text-2xl font-semibold text-gray-800 mb-4">
+    <div className="w-full">
+      <h2 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-500 mb-6">
         {editingProject ? "Projeyi Güncelle" : "Yeni Proje Ekle"}
       </h2>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 mb-4">
         <input
           type="text"
           placeholder="Başlık"
           value={newProject.title}
           onChange={(e) => setNewProject({ ...newProject, title: e.target.value })}
-          className="border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+          className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-white"
         />
         <input
           type="text"
           placeholder="Açıklama"
           value={newProject.description}
           onChange={(e) => setNewProject({ ...newProject, description: e.target.value })}
-          className="border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+          className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-white"
         />
       </div>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 mb-4">
         <input
           type="text"
           placeholder="Resim URL"
           value={newProject.imageUrl}
           onChange={(e) => setNewProject({ ...newProject, imageUrl: e.target.value })}
-          className="border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+          className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-white"
         />
         <input
           type="text"
           placeholder="Proje URL"
           value={newProject.projectUrl}
           onChange={(e) => setNewProject({ ...newProject, projectUrl: e.target.value })}
-          className="border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+          className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-white"
         />
       </div>
-      <button
-        onClick={editingProject ? updateProject : addProject}
-        className="w-full mt-4 bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition"
-      >
-        {editingProject ? "Projeyi Güncelle" : "Projeyi Ekle"}
-      </button>
-
-      <h2 className="text-2xl font-semibold text-gray-800 mt-8">Projeler</h2>
-      <ul className="mt-4 space-y-4">
-        {projects.map((project) => (
-          <li
-            key={project.id}
-            className="flex flex-col bg-gray-100 p-6 rounded-lg shadow-md hover:bg-gray-200 transition duration-300"
+      <div className="flex justify-end mb-8">
+        {editingProject ? (
+          <div className="space-x-3">
+            <button
+              onClick={() => {
+                setEditingProject(null);
+                setNewProject({
+                  title: "",
+                  description: "",
+                  imageUrl: "",
+                  projectUrl: "",
+                });
+              }}
+              className="px-5 py-2 bg-gray-700 text-white rounded-full font-medium hover:bg-gray-600 transition-all duration-300"
+            >
+              İptal
+            </button>
+            <button
+              onClick={updateProject}
+              className="px-5 py-2 bg-indigo-600 text-white rounded-full font-medium hover:bg-indigo-700 shadow-lg shadow-indigo-500/20 transition-all duration-300"
+            >
+              Güncelle
+            </button>
+          </div>
+        ) : (
+          <button
+            onClick={addProject}
+            className="px-5 py-2 bg-indigo-600 text-white rounded-full font-medium hover:bg-indigo-700 shadow-lg shadow-indigo-500/20 transition-all duration-300"
           >
-            <div className="text-2xl font-semibold text-gray-800">{project.title}</div>
-            <p className="text-lg text-gray-700 mt-2">{project.description}</p>
-            <div className="flex items-center mt-4 space-x-4">
-              <a
-                href={project.projectUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 hover:text-blue-800 transition"
-              >
-                Projeyi Görüntüle
-              </a>
-              <button
-                onClick={() => handleEdit(project)}
-                className="bg-yellow-600 text-white px-6 py-2 rounded-lg hover:bg-yellow-700 transition"
-              >
-                Düzenle
-              </button>
-              <button
-                onClick={() => deleteProject(project.id)}
-                className="bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-red-700 transition"
-              >
-                Sil
-              </button>
-            </div>
-          </li>
-        ))}
-      </ul>
+            Ekle
+          </button>
+        )}
+      </div>
 
-      {error && <div className="text-red-600 font-semibold text-center mt-6">{error}</div>}
+      <div className="mt-10">
+        <h3 className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-500 mb-6">Mevcut Projeler</h3>
+        <div className="space-y-4">
+          {projects.map((project) => (
+            <div key={project.id} className="bg-gray-800/70 p-5 rounded-xl shadow-lg border border-indigo-500/10 hover:border-indigo-500/30 transition-all duration-300">
+              <div className="flex justify-between items-start">
+                <div>
+                  <h4 className="text-lg font-bold text-indigo-400">{project.title}</h4>
+                  <p className="text-gray-300 mt-2">{project.description}</p>
+                  <a
+                    href={project.projectUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-indigo-400 hover:text-indigo-300 transition inline-block mt-2"
+                  >
+                    Projeyi Görüntüle
+                  </a>
+                </div>
+                <div className="space-x-2">
+                  <button
+                    onClick={() => handleEdit(project)}
+                    className="bg-indigo-600 text-white px-3 py-1 rounded-md hover:bg-indigo-700 transition-all duration-300"
+                  >
+                    Düzenle
+                  </button>
+                  <button
+                    onClick={() => deleteProject(project.id)}
+                    className="bg-red-600 text-white px-3 py-1 rounded-md hover:bg-red-700 transition-all duration-300"
+                  >
+                    Sil
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {error && <div className="text-red-400 p-3 bg-red-900/30 rounded-lg mb-4">{error}</div>}
     </div>
   );
 };

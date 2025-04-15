@@ -1,11 +1,18 @@
 import { Mail, Github, Linkedin, Instagram } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../lib/AuthContext";
 
 const Footer = () => {
   const navigate = useNavigate();
+  const { isAuthenticated, logout } = useAuth();
 
-  const handleLoginClick = () => {
-    navigate("/login");
+  const handleAuthClick = () => {
+    if (isAuthenticated) {
+      logout();
+      navigate("/");
+    } else {
+      navigate("/login");
+    }
   };
 
   return (
@@ -38,10 +45,10 @@ const Footer = () => {
             <Instagram className="w-6 h-6" />
           </a>
           <span
-            onClick={handleLoginClick}
+            onClick={handleAuthClick}
             className="flex items-center px-4 py-2 bg-indigo-600 text-white rounded-full hover:bg-indigo-700 transition-all duration-300 cursor-pointer"
           >
-            Giriş Yap
+            {isAuthenticated ? "Çıkış Yap" : "Giriş Yap"}
           </span>
         </div>
 
