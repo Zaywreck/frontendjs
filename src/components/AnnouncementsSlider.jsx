@@ -134,7 +134,7 @@ const AnnouncementsSlider = ({ blogs, experiences, education, projects }) => {
   return (
     <div className="w-full py-6 mb-8">
       <h2 className="text-2xl sm:text-3xl font-bold text-center mb-6 text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-600">
-        Duyurular
+        Son Güncellemeler
       </h2>
       
       <div className="relative h-48 sm:h-52 overflow-hidden rounded-xl">
