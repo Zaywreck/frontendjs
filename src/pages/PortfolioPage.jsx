@@ -35,7 +35,7 @@ const Home = () => {
         <div className="text-center mb-8 pt-8">
           <div className="relative inline-block">
             <img
-              src="/ass.jpg"
+              src="/profile.jpg"
               alt="Profile"
               className="w-32 h-32 sm:w-40 sm:h-40 rounded-full mx-auto mb-4 object-cover border-4 border-indigo-500 shadow-lg transform hover:scale-105 transition duration-300"
             />
