@@ -59,18 +59,6 @@ export const deleteProject = (id) => api.delete(`/projects/${id}`);
 export const getBlogs = () => userApi.get("/blogs");
 export const getBlog = (id) => userApi.get(`/blogs/${id}`);
 export const addComment = (blogId, commentData) => userApi.post(`/blogs/${blogId}/comments`, commentData);
-
-// Visitor/Online/Gallery/CSRF endpoints
-export const getVisitorCount = () => userApi.get('/visitors');
-export const incrementVisitorCount = () => userApi.post('/visitors/increment');
-export const getOnlineCount = () => userApi.get('/online');
-export const pingOnlineUser = () => userApi.post('/online/ping');
-
-export const getCsrfToken = () => userApi.get('/csrf-token', { withCredentials: true });
-export const postDemoForm = (data, csrfToken) => userApi.post('/demo-form', data, {
-  headers: { 'CSRF-Token': csrfToken },
-  withCredentials: true
-});
 export const updateComment = (blogId, commentId, data) => userApi.put(`/blogs/${blogId}/comments/${commentId}`, data);
 export const deleteComment = (blogId, commentId, userId) => userApi.delete(`/blogs/${blogId}/comments/${commentId}`, { data: { userId } });
 export const toggleLike = (blogId, userId) => userApi.post(`/blogs/${blogId}/like`, { userId });

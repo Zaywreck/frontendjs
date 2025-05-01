@@ -9,32 +9,16 @@ import BlogDetail from "./pages/BlogDetail";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import ProtectedRoute from "./components/ProtectedRoute";
-import VisitorStats from "./components/VisitorStats";
-import CsrfDemoForm from "./components/CsrfDemoForm";
 import { AuthProvider } from "./lib/AuthContext.jsx";
 import { Analytics } from "@vercel/analytics/react";
-import React, { useEffect } from 'react';
-import { incrementVisitorCount, pingOnlineUser } from './lib/api';
 
 function App() {
-  useEffect(() => {
-    incrementVisitorCount();
-    pingOnlineUser();
-  }, []);
   return (
     <AuthProvider>
       <Router>
         <Header />
-        <div style={{display:'flex', justifyContent:'center'}}>
-          <VisitorStats />
-        </div>
         <Routes>
-          <Route path="/" element={
-            <>
-              <PortfolioPage />
-              <CsrfDemoForm />
-            </>
-          } />
+          <Route path="/" element={<PortfolioPage />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
