@@ -45,7 +45,7 @@ const Home = () => {
             Mert Gülle
           </h1>
           <p className="text-base sm:text-lg text-gray-300 max-w-3xl mx-auto mt-3 leading-relaxed">
-            Türk Telekom firmasında sabit erişim direktörlüğü altında çzöüm geliştirme uzman yardımcısı olarak çalışıyorum. Güncel olarak ilgilendiğim ve keyif aldığım alanlar Yapay zeka, Network Altyapı teknolojilerinin planlanması ve uygulanması, Web ve Mobil geliştiricilik. Sorularınız için çekinmeden ulaşabilirsiniz.
+            Türk Telekom firmasında sabit erişim direktörlüğü altında çözüm geliştirme uzman yardımcısı olarak çalışıyorum. Güncel olarak ilgilendiğim ve keyif aldığım alanlar Yapay zeka, Network Altyapı teknolojilerinin planlanması ve uygulanması, Web ve Mobil geliştiricilik. Sorularınız için çekinmeden ulaşabilirsiniz.
           </p>
         </div>
         
