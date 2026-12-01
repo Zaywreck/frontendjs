@@ -1,120 +1,74 @@
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { getBlogs } from "../lib/api";
-import BlogCard from "../components/BlogCard";
+import { useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Search } from "lucide-react";
+import { allTags, posts } from "../lib/blog";
+import { useLang } from "../lib/i18n";
+import { usePageMeta } from "../lib/meta";
+import PostList from "../components/PostList";
 
-const Blog = () => {
-  const [blogs, setBlogs] = useState([]);
-  const [filteredBlogs, setFilteredBlogs] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [searchTerm, setSearchTerm] = useState("");
+const normalize = (s) => s.toLocaleLowerCase("tr");
 
-  useEffect(() => {
-    const fetchBlogs = async () => {
-      try {
-        setLoading(true);
-        const response = await getBlogs();
-        setBlogs(response.data);
-        setFilteredBlogs(response.data);
-      } catch (err) {
-        console.error("Error fetching blogs:", err);
-        setError("Blog yazıları yüklenirken bir hata oluştu. Lütfen daha sonra tekrar deneyin.");
-      } finally {
-        setLoading(false);
-      }
-    };
+export default function Blog() {
+  const { t } = useLang();
+  const [params, setParams] = useSearchParams();
+  const [query, setQuery] = useState("");
+  const activeTag = params.get("tag");
+  usePageMeta(t("blog.title"), t("blog.subtitle"));
 
-    fetchBlogs();
-  }, []);
+  const filtered = useMemo(() => {
+    const q = normalize(query.trim());
+    return posts.filter((p) => {
+      if (activeTag && !p.tags.includes(activeTag)) return false;
+      if (!q) return true;
+      return [p.title, p.summary, p.content, ...p.tags].some((f) => normalize(f).includes(q));
+    });
+  }, [query, activeTag]);
 
-  useEffect(() => {
-    if (searchTerm.trim() === "") {
-      setFilteredBlogs(blogs);
-      return;
-    }
+  const setTag = (tag) => setParams(tag ? { tag } : {}, { replace: true });
 
-    const filtered = blogs.filter(
-      (blog) =>
-        blog.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        blog.content.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        blog.author.toLowerCase().includes(searchTerm.toLowerCase())
-    );
-    setFilteredBlogs(filtered);
-  }, [searchTerm, blogs]);
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-900 to-indigo-900">
-        <p className="text-xl text-white animate-pulse">Yükleniyor...</p>
-      </div>
-    );
-  }
+  const tagBtn = (active) =>
+    `rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+      active
+        ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900"
+        : "border border-zinc-200 text-zinc-600 hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-white"
+    }`;
 
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-br from-gray-900 via-indigo-950 to-black text-white">
-      <div className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-12">
-        {/* Header Section */}
-        <div className="text-center mb-14">
-          <motion.h1
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="text-4xl sm:text-5xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-purple-600 mb-4 pb-1"
-          >
-            Blog
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-lg text-gray-300 max-w-3xl mx-auto"
-          >
-            Yazılım, teknoloji ve projelerim hakkında düşüncelerimi paylaştığım blog sayfama hoş geldiniz.
-          </motion.p>
-        </div>
+    <div className="container-page max-w-3xl pt-12 sm:pt-20">
+      <header className="fade-in">
+        <h1 className="text-4xl font-semibold tracking-tight text-zinc-900 dark:text-white sm:text-5xl">{t("blog.title")}</h1>
+        <p className="mt-4 text-lg leading-relaxed">{t("blog.subtitle")}</p>
+      </header>
 
-        {/* Search Bar */}
-        <div className="mb-8 max-w-md mx-auto">
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Blog yazılarında ara..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full px-5 py-3 pl-12 bg-gray-800 border border-gray-700 rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-500 text-white"
-            />
-            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
-          </div>
-        </div>
-
-        {/* Error Message */}
-        {error && (
-          <div className="bg-red-900/30 text-red-400 p-4 rounded-lg mb-8 text-center">
-            {error}
-          </div>
-        )}
-
-        {/* Blog List */}
-        {filteredBlogs.length === 0 ? (
-          <div className="text-center py-12">
-            <p className="text-xl text-gray-400">
-              {searchTerm
-                ? "Aramanıza uygun blog yazısı bulunamadı."
-                : "Henüz blog yazısı bulunmuyor."}
-            </p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredBlogs.map((blog) => (
-              <BlogCard key={blog.id} blog={blog} />
+      <div className="mt-10 space-y-4">
+        <label className="relative block">
+          <span className="sr-only">{t("blog.search")}</span>
+          <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t("blog.search")}
+            className="w-full rounded-lg border border-zinc-200 bg-white py-2.5 pl-10 pr-4 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900/40 dark:text-white dark:focus:border-zinc-600"
+          />
+        </label>
+        {allTags.length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={() => setTag(null)} className={tagBtn(!activeTag)}>
+              {t("blog.all")}
+            </button>
+            {allTags.map((tag) => (
+              <button key={tag} type="button" onClick={() => setTag(tag)} className={tagBtn(activeTag === tag)}>
+                #{tag}
+              </button>
             ))}
           </div>
         )}
       </div>
+
+      <div className="mt-10">
+        {filtered.length ? <PostList posts={filtered} /> : <p className="py-10 text-center text-zinc-500">{t("blog.empty")}</p>}
+      </div>
     </div>
   );
-};
-
-export default Blog;
+}
