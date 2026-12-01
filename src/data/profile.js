@@ -5,8 +5,8 @@
 export const profile = {
   name: "Mert Gülle",
   role: {
-    en: "Software Engineer · AI/ML, NLP & Information Retrieval",
-    tr: "Yazılım Mühendisi · Yapay Zekâ, NLP ve Bilgi Erişimi",
+    en: "IT Network & Technology Project Manager | AI Software Engineer",
+    tr: "BT Ağ ve Teknoloji Proje Yöneticisi | Yapay Zekâ Yazılım Mühendisi",
   },
   location: { en: "Ankara, Türkiye", tr: "Ankara, Türkiye" },
   email: "mgulle35@gmail.com",
@@ -17,8 +17,8 @@ export const profile = {
     tr: "Türk Telekom'da Uzman Yardımcısı · Gazi Üniversitesi'nde Bilgisayar Bilimleri Yüksek Lisansı",
   },
   intro: {
-    en: "I build AI systems in Python and PyTorch: transformer-based NLP, embedding-based semantic retrieval over millions of documents, and graph neural networks with neural architecture search. I care about rigorous, leakage-audited evaluation, and I'm eager to bring my retrieval and deep learning experience to LLM and RAG systems.",
-    tr: "Python ve PyTorch ile yapay zekâ sistemleri geliştiriyorum: transformer tabanlı NLP, milyonlarca doküman üzerinde embedding tabanlı anlamsal arama ve nöral mimari arama ile graf sinir ağları. Sızıntıya karşı denetlenmiş, titiz değerlendirmeye önem veriyorum ve bilgi erişimi ile derin öğrenme deneyimimi LLM ve RAG sistemlerine taşımak istiyorum.",
+    en: "At Türk Telekom I work where software meets network infrastructure: GIS, data integration and automation, alongside project and product management across Wi-Fi, fiber and network topology design, including the nationwide Smart Prisons Project (ACEP). In parallel, my M.Sc. research at Gazi University focuses on graph neural networks, neural architecture search and AI-based cybersecurity, built in Python and PyTorch with rigorous, leakage-audited evaluation.",
+    tr: "Türk Telekom'da yazılım ile ağ altyapısının kesiştiği noktada çalışıyorum: CBS (GIS), veri entegrasyonu ve otomasyonun yanında Wi-Fi, fiber ve ağ topolojisi tasarımında proje ve ürün yönetimi yürütüyorum; ülke çapındaki Akıllı Cezaevleri Projesi (ACEP) de bunlardan biri. Paralelde Gazi Üniversitesi'ndeki yüksek lisans araştırmam graf sinir ağları, nöral mimari arama ve yapay zekâ tabanlı siber güvenlik üzerine; Python ve PyTorch ile, sızıntıya karşı denetlenmiş titiz bir değerlendirmeyle çalışıyorum.",
   },
   socials: {
     github: "https://github.com/Zaywreck",
@@ -28,10 +28,10 @@ export const profile = {
 };
 
 export const stats = [
-  { value: "4.00", label: { en: "M.Sc. GPA", tr: "Yüksek lisans GNO" } },
-  { value: "3.6M", label: { en: "documents indexed with FAISS", tr: "FAISS ile indekslenen doküman" } },
-  { value: "2", label: { en: "research papers in preparation", tr: "hazırlanan araştırma makalesi" } },
   { value: "1.5+", label: { en: "years at Türk Telekom", tr: "yıl Türk Telekom deneyimi" } },
+  { value: "2", label: { en: "research papers in preparation", tr: "hazırlanan araştırma makalesi" } },
+  { value: "4", label: { en: "TEKNOFEST categories, finalist in several", tr: "TEKNOFEST kategorisi, birçoğunda finalist" } },
+  { value: "4.00", label: { en: "M.Sc. GPA", tr: "Yüksek lisans GNO" } },
 ];
 
 export const experience = [
@@ -44,23 +44,27 @@ export const experience = [
         period: { start: "2025-08", end: null },
         bullets: [
           {
-            en: "Develop and maintain GIS-based solutions, data analysis workflows and automation systems that support operational processes.",
-            tr: "Operasyonel süreçleri destekleyen CBS (GIS) tabanlı çözümler, veri analizi iş akışları ve otomasyon sistemleri geliştiriyor ve sürdürüyorum.",
-          },
-          {
             en: "Contribute to project and product management across communication technologies, Wi-Fi infrastructure, fiber networks and network topology design.",
             tr: "Haberleşme teknolojileri, Wi-Fi altyapısı, fiber ağlar ve ağ topolojisi tasarımı alanlarında proje ve ürün yönetimine katkı sağlıyorum.",
           },
           {
-            en: "ACEP – Integration of Smart Technologies into Prisons: contribute to this nationwide, large-scale project through project management, technical coordination and the integration of new products and technologies.",
-            tr: "ACEP – Akıllı Teknolojilerin Cezaevlerine Entegrasyonu: ülke çapındaki bu büyük ölçekli projede proje yönetimi, teknik koordinasyon ve yeni ürün/teknolojilerin entegrasyonunda görev alıyorum.",
+            en: "ACEP – Integration of Smart Technologies into Prisons: on this nationwide, large-scale project I work on issue tracking and resolution, data and system integrations, infrastructure expansion, testing and the onboarding of new products and technologies.",
+            tr: "ACEP – Akıllı Teknolojilerin Cezaevlerine Entegrasyonu: ülke çapındaki bu büyük ölçekli projede sorun takibi ve çözümü, veri ve sistem entegrasyonları, altyapı genişletme, test süreçleri ve yeni ürün/teknolojilerin devreye alınmasında görev alıyorum.",
           },
           {
-            en: "Support the design, testing, integration and deployment of new products, coordinating technical and business stakeholders to turn operational requirements into scalable solutions.",
-            tr: "Yeni ürünlerin tasarım, test, entegrasyon ve devreye alınmasını destekliyor; operasyonel gereksinimleri ölçeklenebilir çözümlere dönüştürmek için teknik ve iş paydaşlarını koordine ediyorum.",
+            en: "Coordinate technical and business stakeholders to translate operational requirements into scalable solutions.",
+            tr: "Operasyonel gereksinimleri ölçeklenebilir çözümlere dönüştürmek için teknik ve iş paydaşları arasında koordinasyon sağlıyorum.",
+          },
+          {
+            en: "Develop and maintain GIS-based solutions, data analysis workflows and automation systems that support operational processes.",
+            tr: "Operasyonel süreçleri destekleyen CBS (GIS) tabanlı çözümler, veri analizi iş akışları ve otomasyon sistemleri geliştiriyor ve sürdürüyorum.",
+          },
+          {
+            en: "Support the design, testing, integration and deployment of new products, with hands-on work in network infrastructure management, technical testing and process improvement.",
+            tr: "Yeni ürünlerin tasarım, test, entegrasyon ve devreye alınmasını destekliyor; ağ altyapısı yönetimi, teknik testler ve süreç iyileştirme konularında uygulamalı çalışıyorum.",
           },
         ],
-        tags: ["GIS", "Data Analysis", "Automation", "Network Topology", "Product Management"],
+        tags: ["Project Management", "Product Management", "Network Topology", "Wi-Fi & Fiber", "GIS", "Automation"],
       },
       {
         title: {
@@ -123,6 +127,40 @@ export const experience = [
           },
         ],
         tags: ["Python", "YOLOv5", "Computer Vision"],
+      },
+    ],
+  },
+  {
+    company: "CUBICL",
+    location: { en: "Ankara, Türkiye", tr: "Ankara" },
+    roles: [
+      {
+        title: { en: "Mobile Developer Intern (Volunteer)", tr: "Mobil Geliştirici Stajyer (Gönüllü)" },
+        period: { start: "2022-02", end: "2022-05" },
+        bullets: [
+          {
+            en: "Learned React Native and solved mobile-related issues as part of the development team of a large-scale project, working in a real-world agile team.",
+            tr: "Büyük ölçekli bir projenin geliştirme ekibinde React Native öğrenerek mobil sorunlara çözümler geliştirdim; gerçek bir çevik (agile) ekipte çalışma deneyimi kazandım.",
+          },
+        ],
+        tags: ["React Native", "Agile"],
+      },
+    ],
+  },
+  {
+    company: "Ecom Switzerland",
+    location: { en: "Remote", tr: "Uzaktan" },
+    roles: [
+      {
+        title: { en: "Freelance Web Designer & Product Manager", tr: "Serbest Web Tasarımcı ve Ürün Yöneticisi" },
+        period: { start: "2021-09", end: "2022-09" },
+        bullets: [
+          {
+            en: "Designed and managed e-commerce websites for clients, improving the user experience and visual design of digital products.",
+            tr: "Müşteriler için e-ticaret siteleri tasarlayıp yönettim; dijital ürünlerin kullanıcı deneyimini ve görsel tasarımını iyileştirdim.",
+          },
+        ],
+        tags: ["Product Management", "Web Design", "E-commerce"],
       },
     ],
   },

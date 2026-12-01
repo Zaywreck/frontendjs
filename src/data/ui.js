@@ -26,8 +26,8 @@ export const ui = {
   "section.writing.all": { en: "All posts", tr: "Tüm yazılar" },
   "section.contact": { en: "Let's talk", tr: "Konuşalım" },
   "section.contact.text": {
-    en: "I'm interested in AI/ML, NLP, retrieval and LLM/RAG work — research collaborations or engineering roles. The fastest way to reach me is email.",
-    tr: "Yapay zekâ, NLP, bilgi erişimi ve LLM/RAG alanlarındaki araştırma iş birliklerine ve mühendislik rollerine açığım. Bana en hızlı e-posta ile ulaşabilirsiniz.",
+    en: "Open to conversations about network & technology projects, AI engineering and research collaborations. The fastest way to reach me is email.",
+    tr: "Ağ ve teknoloji projeleri, yapay zekâ mühendisliği ve araştırma iş birlikleri üzerine konuşmaya açığım. Bana en hızlı e-posta ile ulaşabilirsiniz.",
   },
 
   "blog.title": { en: "Blog", tr: "Blog" },

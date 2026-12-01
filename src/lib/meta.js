@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 
-const DEFAULT_TITLE = "Mert Gülle — Software Engineer · AI/ML, NLP & Information Retrieval";
+const DEFAULT_TITLE = "Mert Gülle — IT Network & Technology Project Manager | AI Software Engineer";
 const DEFAULT_DESCRIPTION =
-  "Mert Gülle — Software Engineer and M.Sc. student in Computer Science. Transformer-based NLP, semantic retrieval with FAISS, graph neural networks and full-stack development.";
+  "Mert Gülle — IT network & technology project manager and AI software engineer at Türk Telekom; M.Sc. research on graph neural networks, neural architecture search and AI-based cybersecurity.";
 
 function setMeta(selector, attr, value) {
   const el = document.head.querySelector(selector);
