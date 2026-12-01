@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Generated at build time
+public/rss.xml
+public/sitemap.xml
