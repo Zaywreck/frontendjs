@@ -13,8 +13,8 @@ export const profile = {
   cv: "/cv/Mert_Gulle_CV.pdf",
   photo: "/profile.jpg",
   currently: {
-    en: "Assistant Expert at Türk Telekom · M.Sc. in Computer Science at Gazi University",
-    tr: "Türk Telekom'da Uzman Yardımcısı · Gazi Üniversitesi'nde Bilgisayar Bilimleri Yüksek Lisansı",
+    en: "Solution Development Assistant Expert at Türk Telekom · M.Sc. in Computer Science at Gazi University",
+    tr: "Türk Telekom'da Çözüm Geliştirme Uzman Yardımcısı · Gazi Üniversitesi'nde Bilgisayar Bilimleri Yüksek Lisansı",
   },
   intro: {
     en: "At Türk Telekom I work where software meets network infrastructure: GIS, data integration and automation, alongside project and product management across Wi-Fi, fiber and network topology design, including the nationwide Smart Prisons Project (ACEP). In parallel, my M.Sc. research at Gazi University focuses on graph neural networks, neural architecture search and AI-based cybersecurity, built in Python and PyTorch with rigorous, leakage-audited evaluation.",
@@ -40,7 +40,7 @@ export const experience = [
     location: { en: "Ankara, Türkiye", tr: "Ankara" },
     roles: [
       {
-        title: { en: "Assistant Expert", tr: "Çözüm Geliştirme Uzman Yardımcısı" },
+        title: { en: "Solution Development Assistant Expert", tr: "Çözüm Geliştirme Uzman Yardımcısı" },
         period: { start: "2025-08", end: null },
         bullets: [
           {
